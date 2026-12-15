@@ -1,0 +1,33 @@
+import cv2
+import numpy as np
+
+img = cv2.imread("gambar.jpg")
+img = cv2.resize(img, (400, 400))
+
+# 1. BGR -> GRAYSCALE (ni yang tertinggal tadi)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+
+# 2. BGR -> HSV
+hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+
+# 3. HSV Mask untuk warna merah (contoh)
+lower_red = np.array([0, 120, 70])
+upper_red = np.array([10, 255, 255])
+mask_red = cv2.inRange(hsv, lower_red, upper_red)
+
+# 4. PERSPECTIVE TRANSFORM
+# 4 penjuru asal
+pts_asal = np.float32([[0, 0], [400, 0], [0, 400], [400, 400]])
+# 4 penjuru baru
+pts_baru = np.float32([[50, 50], [350, 50], [0, 400], [400, 400]])
+matrix = cv2.getPerspectiveTransform(pts_asal, pts_baru)
+warped = cv2.warpPerspective(img, matrix, (400, 400))
+
+cv2.imshow("1. Original BGR", img)
+cv2.imshow("2. Grayscale", gray)
+cv2.imshow("3. HSV", hsv)
+cv2.imshow("4. Mask Merah", mask_red)
+cv2.imshow("5. Perspective Warped", warped)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()()
