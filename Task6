@@ -1,0 +1,24 @@
+import cv2
+import numpy as np
+
+# 1. Buat kertas kosong hitam 500 x 500
+img = np.zeros((500, 500, 3), dtype=np.uint8)
+
+# 2. Lukis GARIS - dari (50, 50) ke (450, 50), warna biru, tebal 5
+cv2.line(img, (50, 50), (450, 50), (255, 0, 0), 5)
+
+# 3. Lukis KOTAK - dari (50, 100) ke (250, 250), warna hijau, tebal 3
+# Kalau nak kotak penuh, tukar 3 tu jadi -1
+cv2.rectangle(img, (50, 100), (250, 250), (0, 255, 0), 3)
+
+# 4. Lukis BULAT - tengah (350, 175), radius 75, warna merah, penuh
+cv2.circle(img, (350, 175), 75, (0, 0, 255), -1)
+
+# 5. Tulis TEKS - "Hello Naim" kat bawah
+cv2.putText(img, "Hello Naim", (100, 400),
+            cv2.FONT_HERSHEY_SIMPLEX, 1.2, (255, 255, 255), 2)
+
+# 6. Tunjuk
+cv2.imshow("Task 6 - Shapes and Text", img)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
