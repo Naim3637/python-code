@@ -1,0 +1,30 @@
+
+import cv2
+
+# 1. Baca imej
+img = cv2.imread("gambar.jpg")
+
+# Semak imej
+if img is None:
+    print("Ralat: Imej tidak ditemui!")
+else:
+
+    # 2. Ubah saiz imej
+    resize = cv2.resize(img, (500, 500))
+
+    # 3. Tukar kepada Grayscale
+    gray = cv2.cvtColor(resize, cv2.COLOR_BGR2GRAY)
+
+    # 4. Canny Edge Detection
+    canny = cv2.Canny(gray, 100, 200)
+
+    # 5. Paparkan semua imej
+    cv2.imshow("Original Image", resize)
+    cv2.imshow("Grayscale Image", gray)
+    cv2.imshow("Canny Edge", canny)
+
+    # 6. Tunggu keyboard
+    cv2.waitKey(0)
+
+    # 7. Tutup semua window
+    cv2.destroyAllWindows()
