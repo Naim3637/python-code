@@ -1,0 +1,39 @@
+import cv2
+import numpy as np
+
+# 1. Buat gambar kosong, lukis 3 bentuk
+img = np.zeros((500, 600, 3), dtype=np.uint8)
+cv2.rectangle(img, (50, 100), (200, 300), (0, 255, 0), -1)  # Kotak Hijau
+cv2.circle(img, (400, 200), 100, (0, 0, 255), -1)  # Bulat Merah
+pts = np.array([[280, 450], [430, 450], [355, 350]], np.int32)  # Segi Tiga
+cv2.fillPoly(img, [pts], (255, 0, 0))  # Segi Tiga Biru
+
+# 2. Tukar ke Grayscale + Threshold (hitam putih)
+gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+_, thresh = cv2.threshold(gray, 10, 255, cv2.THRESH_BINARY)
+
+# 3. Cari Contours (garisan tepi bentuk)
+contours, _ = cv2.findContours(thresh, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+
+# 4. Kira sisi dan label
+for cnt in contours:
+    # Kira bentuk tu ada berapa sisi
+    approx = cv2.approxPolyDP(cnt, 0.02 * cv2.arcLength(cnt, True), True)
+    x, y, w, h = cv2.boundingRect(cnt)
+
+    if len(approx) == 3:
+        bentuk = "Triangle"
+    elif len(approx) == 4:
+        bentuk = "Rectangle"
+    else:
+        bentuk = "Circle"
+
+    # Lukis kotak + tulis nama bentuk
+    cv2.drawContours(img, [cnt], -1, (255, 255, 255), 2)
+    cv2.putText(img, bentuk, (x, y-10), cv2.FONT_HERSHEY_SIMPLEX, 0.8, (255, 255, 255), 2)
+    print(bentuk, "- sisi:", len(approx))
+
+cv2.imshow("Original Shapes", img)
+cv2.imshow("Threshold", thresh)
+cv2.waitKey(0)
+cv2.destroyAllWindows()
