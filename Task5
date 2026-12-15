@@ -1,0 +1,25 @@
+import cv2
+
+# 1. Baca gambar
+img = cv2.imread("gambar.jpg")
+
+# 2. RESIZE - jadikan 400 x 400
+resize = cv2.resize(img, (400, 400))
+
+# 3. CROP - potong bahagian atas
+crop = img[0:200, 0:400]
+crop = cv2.resize(crop, (400, 400))
+
+# 4. JOIN - cantum tepi dan atas bawah
+join_tepi = cv2.hconcat([resize, crop])
+join_atasbawah = cv2.vconcat([resize, crop])
+
+# 5. Tunjuk semua
+cv2.imshow("1. Original", img)
+cv2.imshow("2. Resize 400x400", resize)
+cv2.imshow("3. Crop", crop)
+cv2.imshow("4. Join Tepi", join_tepi)
+cv2.imshow("5. Join Atas Bawah", join_atasbawah)
+
+cv2.waitKey(0)
+cv2.destroyAllWindows()
